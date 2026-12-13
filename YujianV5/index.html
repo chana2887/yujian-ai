@@ -1,0 +1,30 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>羽见 AI 5.0　·　实拍三维复盘</title><style>__CSS__</style></head>
+<body><main>
+<header><div class="brand">羽见 <i>AI</i> <sup>5.0</sup></div><nav><button class="current" id="home">动作复盘</button><button id="classic">动作分析与档案 ↗</button><button id="guide">原理与来源</button></nav><div class="tools"><small class="local">●　离线处理</small><button class="hot" id="upload">＋ 导入录像</button></div></header>
+<div class="row intro"><div><div class="tag">MOTION STUDIO　 /　 05</div><h1>挥拍复盘</h1></div><div class="tools"><select id="select" aria-label="示例"><option value=u4>01　高远球 · 延迟出手</option><option value=u0>02　高远球 · 跨步还原</option><option value=u6>03　高远球 · 后脚跟进</option><option value=u2>04　高远球 · 侧身引拍</option><option value=u1>05　准备至引拍</option><option value=u3>06　持拍准备 A</option><option value=u5>07　持拍准备 B</option><option value=s0>远景丢点测试</option><option value="" hidden>自选录像</option></select><button id="output">导出动作 ↓</button></div></div>
+<div class="grid">
+<section class="panel">
+<div class="head"><b>三维视角</b><div id="cams" class="tools"><button data-cam="angle" class="on">斜侧</button><button data-cam="native">同向</button><button data-cam="side">背后</button><button data-cam="reverse">对面</button><button data-cam="court">全场</button><button data-cam="overhead">俯视</button></div></div>
+<div id="space"><div id="wait">正在加载三维人物…</div><div id="flag"><span id="status"></span><span id="where"></span></div><div id="message" hidden></div><span id="legend">拖动旋转　滚轮缩放</span><button id="reset">复位</button></div>
+<div class="row options"><div class="tools"><label><input type="checkbox" id="smooth" checked>平滑</label><label><input type="checkbox" id="dots">关节</label><label><input type="checkbox" id="trace" checked>轨迹</label><label><input type="checkbox" id="racket" checked>球拍</label></div><div class="tools"><select id="lag" aria-label="残影"><option value=0 selected>关闭残影</option><option value=1>残影 40 ms</option><option value=2>残影 80 ms</option><option value=3>残影 120 ms</option></select><label><input id="whole" type=checkbox>全身</label></div></div>
+</section>
+<section class="panel evidence">
+<div class="head"><b>同步原片</b><div class="tools"><button id="enlarge">放大 ↗</button><label><input id="pose2" type=checkbox>原始识别</label></div></div>
+<canvas id="original"></canvas>
+<div class="row foot"><span id="source"></span><span id="timeText"></span></div>
+<div class="row side"><div class="tools"><select id="player" aria-label="选手"><option value=0>选手 A</option><option value=1 disabled>选手 B</option></select><select id="hand" aria-label="持拍手"><option value=R>右手</option><option value=L>左手</option></select><select id="face" aria-label="主要朝向"><option value="auto">自动朝向</option><option value="front">偏正面</option><option value="back">偏背面</option><option value=right>向右</option><option value=left>向左</option></select></div><button id="bad">最弱帧 ↗</button></div>
+<div class="nums"><div><small>原始可见点</small><strong id="count"></strong></div><div><small>模型肘角</small><strong id="elbow"></strong></div></div>
+<div id="tip"></div></section></div>
+<section class="panel strip"><div class="row"><div class="tools"><button id="prev" title="上一帧">◀</button><button class="hot" id="play">播放</button><button id="next" title="下一帧">▶</button><select id="speed" aria-label="倍速"><option value=.25>0.25×</option><option value=.5 selected>0.5×</option><option value=1>1×</option></select></div><div id="total"></div><small>亮度代表原始可见点数　<span class="warn">橙色缺失 · 绿色定位</span></small></div><div class="tools" id="events"></div><canvas id="quality"></canvas><input id="bar" type="range" min="0" value="28" aria-label="同步时间轴"></section>
+<footer class="row"><span>单机位复盘　/　橙点表示原始识别不稳定。球拍朝向和关节深度均为估计。</span><button id="why">如何判断可信度？</button></footer>
+</main>
+<dialog id="load"><div class="row"><h2>截取一段连续动作</h2><button id="close">关闭</button></div>
+<p>选择固定镜头下的 0.4～12 秒。侧拍高远球请保留完整的起手和收拍，生成后可用三帧校准。比赛请框住选手整段活动的范围。</p>
+<input type="file" accept="video/*" id="file">
+<div id="area" hidden><label id="reviewed" hidden><input id="reuse" type="checkbox">与内置示例文件相同，完整未裁剪时使用已核对标注</label><div class="row" id="kind"><select id="layout"><option value=1>单人 · 相对移动</option><option value=2>单人 · 球场标定</option><option value=3>单打双方 · 球场标定</option></select><div class="tools"><button id="selA" class="on">框选 A</button><button id="selB" hidden>框选 B</button><button id="selC" hidden>标四角</button><button id="full">重置选区</button></div></div>
+<div id="step"></div><canvas id="crop"></canvas><input type=range min=0 step=".04" value=0 id="seekStart" aria-label="起始时间">
+<div class="row"><label>从 <input id="start" type=number min=0 value=0 step=".04"> 秒开始</label><label>持续 <input id="duration" type=number min=".4" max=12 value=5 step=".04"> 秒</label><button class="hot" id="extract">生成三维动作</button></div></div><p id="err"></p></dialog>
+<dialog id="info"><div class="row"><h2 id="title"></h2><button id="dismiss">关闭</button></div><div id="text"></div></dialog>
+<div id="old" hidden><div class="row"><button class="hot" id="backHome">← 返回实拍重建</button><small>羽见 3.0　/　独立分析工作区，两页的导入与选帧各自保留</small></div><iframe title="羽见 3.0" id="classicFrame"></iframe></div>
+<script>window.ASSETS=__ASSETS__;window.DATA=__DATA__;window.V3=__CLASSIC__;</script>
+<script>__ENGINE__</script><script>__SOLVE__</script><script>__SCENE__</script><script>__MAIN__</script></body></html>

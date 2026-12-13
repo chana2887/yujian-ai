@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>羽见 AI 3.0 · 动作复盘</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap line">
+<div class="brand"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M4 24 14 34A7.1 7.1 0 0 1 4 24M6 21 12 3H20L10 25M12 27 24 3 32 11 15 30M18 32 36 14 38 23 20 34Z"/></svg>羽见 <i>AI</i><sup>3.0</sup></div>
+<nav><button class="sel" id="work">动作复盘</button><button id="library">视频库</button><button id="log">训练档案</button><button id="study">数据实验</button><button id="help">使用说明</button></nav>
+<span class="local"><b></b> 本机处理</span><button id="new" class="accent"><i data-icon="upload"></i>导入视频</button>
+</div></header>
+<main class="wrap">
+<div class="line intro"><div><div class="kicker">MOTION LAB　 /　 SIDE BY SIDE</div><h1><b id="modeLabel">动作</b> <span>双拍对比</span></h1></div>
+<div class="line buttons"><button id="samples"><i data-icon="clips"></i>选片</button><button id="save"><i data-icon="star"></i>保存本组</button><button id="export"><i data-icon="down"></i>导出报告</button></div></div>
+<div class="layout">
+<section class="panel player"><div class="line tool"><strong><i data-icon="sync"></i> 同步回放</strong><div class="line toggles"><button id="bones" aria-pressed="true">骨架</button><button id="trail" aria-pressed="true">腕部轨迹</button><button id="angles" aria-pressed="true">肘角</button></div></div>
+<div class="line subtools"><div class="flex"><select id="density" aria-label="骨架密度"><option value="6">双臂 6 点</option><option selected value="12">全身 12 点</option><option value="22">细节 22 点</option></select><select id="residue" aria-label="历史残影间隔"><option value="0">关闭残影</option><option value="1">残影 40 ms</option><option value="2" selected>残影 80 ms</option><option value="3">残影 120 ms</option></select><label><input type="checkbox" id="armOnly" checked>仅持拍臂</label></div><span id="legMsg"></span></div>
+<div id="pair"></div>
+<div class="bar line"><div class="line speeds"><button data-speed=".25">0.25×</button><button class="on" data-speed=".5">0.5×</button><button data-speed="1">1×</button></div>
+<div class="line transport"><button id="back" title="上一采样帧 ←"><i data-icon="prev"></i></button><button id="play" aria-label="播放"><i data-icon="play"></i></button><button id="next" title="下一采样帧 →"><i data-icon="next"></i></button></div>
+<button id="peak"><i data-icon="aim"></i>回到对齐帧</button></div>
+<div class="timeline"><input type="range" id="time" min="-20" max="20" value="0" aria-label="同步回放时间"><div id="marks" class="line"></div></div>
+<div class="line compareBar"><div class="flex"><span id="phaseLabel"></span><button data-at="-7">前段</button><button data-at="0">观察帧</button><button data-at="7">后段</button></div><button id="validate">确认同机位与阶段</button></div>
+<div class="line charttop"><strong>动作曲线</strong><div class="legend"><b>A</b> 本次 &nbsp; <b>B</b> 参照</div><select id="curve"><option value="key">动作主指标</option><option value="ang">肘关节角度</option><option value="height">相对腕高</option></select></div><canvas id="plot" aria-label="两拍随时间变化的曲线"></canvas>
+</section>
+<aside class="panel"><div class="line"><strong><i data-icon="chart"></i> 复盘报告</strong><span id="status"></span></div>
+<div class="numbers" id="metrics"></div>
+<div class="report" id="report"></div>
+<div class="focus"><div class="line"><strong><i data-icon="target"></i>下次练习</strong><select id="goal"><option>技术动作</option><option>目标区</option><option>节奏</option></select></div><p id="advice"></p></div>
+<div id="quality"></div><div id="checks"></div><button id="review" class="wide"><i data-icon="note"></i>查看依据与练习建议</button>
+</aside></div>
+<footer class="line"><span id="credit"></span><button id="about">算法与来源 ↗</button></footer>
+</main>
+<dialog id="modal"><div class="line heading"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog><div id="toast" role="status"></div>
+<script src="engine.js"></script><script src="samples.js"></script><script src="coach.js"></script><script src="main.js"></script><script src="studio.js"></script></body></html>

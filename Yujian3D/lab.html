@@ -1,0 +1,18 @@
+<main class="wrap" id="lab">
+<div class="line intro"><div><div class="kicker">MOTION LAB &nbsp; / &nbsp; FOREHAND CLEAR</div><h1>正手高远球 <span>三维复盘</span></h1></div>
+<div class="line buttons"><button id="technical">重建说明 ↗</button><button id="real">双拍看原片 <i data-icon="clips"></i></button></div></div>
+<div class="layout">
+<section class="panel player">
+<div class="line tool"><div class="line camset"><button class="on" data-cam="side">持拍侧</button><button data-cam="back">背后</button><button data-cam="front">正面</button><button data-cam="court">全场</button></div><div class="line toggles"><button aria-pressed="true" id="trace3">拍头</button><button aria-pressed="false" id="joints3">关节</button><button aria-pressed="false" id="ball3">球路示意</button><button aria-pressed="false" id="ghost3">叠影</button></div></div>
+<div id="space3"><div id="load3">正在载入三维球场…</div><div class="hud3"><span id="phase3"></span> <small>估计视角 · 人工校正</small></div><div id="caption3"></div><div id="float3"><span>拖动旋转　滚轮缩放</span><button id="reset3">复位</button></div><label id="op3" hidden>B 拍叠影 <input type="range" min="10" max="85" value="36" aria-label="叠影透明度"></label></div>
+<div class="line bar"><div class="line speeds"><button data-rate=".25">0.25×</button><button class="on" data-rate=".5">0.5×</button><button data-rate="1">1×</button></div>
+<div class="line transport"><button id="pr3" aria-label="上一帧"><i data-icon="prev"></i></button><button id="go3" class="accent" aria-label="播放"><i data-icon="play"></i></button><button id="nx3" aria-label="下一帧"><i data-icon="next"></i></button></div>
+<span id="clock3"></span></div>
+<input type="range" min="0" max="59" value="35" id="scrub3" aria-label="三维回放时间轴"><div class="line ticks3"><button data-f="0">准备</button><button data-f="25">引拍</button><button data-f="35">击球附近</button><button data-f="43">随挥</button><button data-f="59">还原</button></div>
+</section>
+<section class="panel side3"><div class="line"><strong>实拍对照</strong><div class="line camset"><button class="on" data-clip="u2">A 拍</button><button data-clip="u0">B 拍</button></div></div>
+<div class="vid3"><video id="film3" muted playsinline preload="auto"></video><span id="stamp3"></span></div>
+<div class="line small"><span id="source3"></span><button id="expand3">放大原片 ↗</button></div>
+<div class="note3"><div class="kicker">COACH'S NOTE</div><h3 id="question3"></h3><p id="tip3"></p></div>
+<div class="line picks3"><button data-f="25">看转肩</button><button data-f="34">看伸肘</button><button data-f="43">看随挥</button></div>
+</section></div><footer class="line"><span>MultiSenseBadminton · Sub01　/　仅 A、B 两拍制作了三维动画。导入视频使用二维分析。</span><button id="credit3">数据与许可 ↗</button></footer></main>
