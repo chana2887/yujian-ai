@@ -8,6 +8,17 @@
 
 宣传片已内嵌简体中文字幕，另附 SRT 字幕。1080p 母版按上传大小限制分为两段。在解压的仓库根目录使用 Python 3.9 或更新版本执行 `python join_video.py`，脚本会合并、校验 SHA-256 并生成 Yujian-Promo.mp4。直接看宣传片可下载上方 720p 版本。
 
+### 生成可直接打开的合集
+
+下载并解压整个仓库，进入包含本页 README 的目录。在 Windows 上可用 `py -3 package.py`，macOS 或 Linux 可用 `python3 package.py`。只依赖 Python 3.9 以上版本的标准库，无需联网安装依赖。
+
+- `dist/Yujian-Collection.zip` 包含版本入口、宣传片、字幕、署名与 Blender 工程。
+- `dist/Yujian-Archive.html` 可直接切换五个版本和两个实验页，也可以导出独立网页。
+- 只需构建网页时，运行 `python build_all.py`。建议从 `dist/Yujian-5.0.html` 开始。
+- 仅看历史视频可浏览 [demos](demos)，实验项目位于 [labs](labs)。五个版本共用的一些资源由 Git 自动去重。
+
+公开包未包含早期比赛移动素材 rally2.mp4。构建脚本会改用第一和第三段进行对照，原始索引和署名保留。此差异只涉及旧版比赛移动对照，不影响四段高远球演示。构建时使用临时副本，原始工程保持不变。
+
 ## 五个版本
 
 | 版本 | 工程目录 | 展示内容 |
